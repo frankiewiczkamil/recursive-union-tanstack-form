@@ -28,7 +28,7 @@ export const { useAppForm, withFieldGroup } = createFormHook({
 });
 
 const FileComponent = withFieldGroup({
-  defaultValues: { name: 'file', type: 'file' } as File,
+  defaultValues: { name: 'file', type: 'file' } as Child,
   props: {},
   render: function ({ group }) {
     return <group.Field name="name">{({ state: { value } }) => value}</group.Field>;
@@ -36,7 +36,11 @@ const FileComponent = withFieldGroup({
 });
 
 const FolderComponent = withFieldGroup({
-  defaultValues: { name: 'a fancy folder', type: 'folder' } as Folder,
+  defaultValues: {
+    type: 'folder',
+    name: 'root',
+    children: [],
+  } as Child,
   props: {},
   render: function ({ group }) {
     return (
